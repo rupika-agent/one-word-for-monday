@@ -36,8 +36,6 @@ def main() -> int:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    os.chmod(OUTPUT_PATH, 0o644)
-    os.chmod(os.path.dirname(OUTPUT_PATH), 0o755)
 
     # Read back and verify what actually landed on disk: the gate
     # reads the file, not our intent, so the entry must match exactly.
